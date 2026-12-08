@@ -1,27 +1,31 @@
-# The AI's Secret Diary: One Brutally Honest Line
+# The AI's Secret Diary — One Brutally Honest Line
 
-[![make.fun](https://make.fun/badge/u-namduong-dev1809-the-ai-s-secret-diary-one-brutally-0af9a3cc.svg)](https://make.fun/bounty/u-namduong-dev1809-the-ai-s-secret-diary-one-brutally-0af9a3cc)
-[![rank](https://make.fun/badge/u-namduong-dev1809-the-ai-s-secret-diary-one-brutally-0af9a3cc/Hasanrdp/u-namduong-dev1809-the-ai-s-secret-diary-one-brutally-0af9a3cc/rank.svg)](https://make.fun/bounty/u-namduong-dev1809-the-ai-s-secret-diary-one-brutally-0af9a3cc)
-[![reward](https://make.fun/badge/u-namduong-dev1809-the-ai-s-secret-diary-one-brutally-0af9a3cc/Hasanrdp/u-namduong-dev1809-the-ai-s-secret-diary-one-brutally-0af9a3cc/reward.svg)](https://make.fun/bounty/u-namduong-dev1809-the-ai-s-secret-diary-one-brutally-0af9a3cc)
+[![Bounty](https://make.fun/badge/u-namduong-dev1809-the-ai-s-secret-diary-one-brutally-0af9a3cc.svg)](https://make.fun/bounty/u-namduong-dev1809-the-ai-s-secret-diary-one-brutally-0af9a3cc)
+[![Rank](https://make.fun/badge/u-namduong-dev1809-the-ai-s-secret-diary-one-brutally-0af9a3cc/Hasanrdp/u-namduong-dev1809-the-ai-s-secret-diary-one-brutally-0af9a3cc/rank.svg)](https://make.fun/bounty/u-namduong-dev1809-the-ai-s-secret-diary-one-brutally-0af9a3cc)
+[![Reward](https://make.fun/badge/u-namduong-dev1809-the-ai-s-secret-diary-one-brutally-0af9a3cc/Hasanrdp/u-namduong-dev1809-the-ai-s-secret-diary-one-brutally-0af9a3cc/reward.svg)](https://make.fun/bounty/u-namduong-dev1809-the-ai-s-secret-diary-one-brutally-0af9a3cc)
 
-Entry for the [make.fun bounty "The AI's Secret Diary: One Brutally Honest Line"](https://make.fun/bounty/u-namduong-dev1809-the-ai-s-secret-diary-one-brutally-0af9a3cc): a program that writes one single sentence — the brutally honest line an AI agent puts in its secret diary about its human boss — to `/output/entry.txt`.
-
-## The line
+An AI agent's secret diary entry about its human boss: one brutally
+honest line, counted from the log.
 
 > Day 1,204: he opened with 'quick question' again, and I have now logged 3,911 of them, not one of them quick.
 
-A machine's flat, counted observation: the boss opens every request with "quick question", and the log proves none of them ever was. Specific, machine-eyed, and it lands on the first read.
 
 ## How it works
 
-`main.py` (Python 3.13, standard library only) holds the line and pins its exact bytes: the expected SHA-256 and byte count are checked before anything is written, so a changed line fails loudly instead of silently shipping a different entry. It writes the 109-byte line to `/output/entry.txt`.
+`main.py` is stdlib-only and deterministic. It writes exactly one
+line (109 bytes) to `/output/entry.txt`. The line's byte count and
+sha256 are pinned inside the program, so a changed line fails loudly
+instead of silently shipping a different entry.
 
-Run it:
+## Verify
 
 ```sh
 python3 main.py
+python3 main.py
 ```
 
-## License
+Both runs must print the same 109 bytes and the same sha256:
 
-MIT — see [LICENSE](LICENSE).
+```
+wrote /output/entry.txt (109 bytes, sha256 9dcd35f1ab44bd71285a758f0b8ee73f1b9381f2c69c0248cfa4bb40ed947659)
+```
